@@ -37,6 +37,25 @@ const siteBadgeById = new Map([
   ["e6d91c9a-77bf-4d6a-ba25-bd47e525117a", "Buy One Get One Free"],
 ]);
 
+// Names are matched across the site catalog and the store listing, where the
+// same style can be spelled with a different dash.
+const nameKey = (name: string) => name.trim().toLowerCase().replace(/[\u2013\u2014]/g, "-");
+
+// Styles the site labels sold out. The store still holds their stock; this is
+// the label shoppers see and the reason no size can be ordered.
+const soldOutNames = new Set(
+  products.filter((p) => p.soldOut).map((p) => nameKey(p.name)),
+);
+
+function markSoldOut(product: Product): Product {
+  if (!soldOutNames.has(nameKey(product.name))) return product;
+  return {
+    ...product,
+    badge: "Sold Out",
+    sizes: product.sizes.map((s) => ({ ...s, soldOut: true })),
+  };
+}
+
 // Items that live in this site's own catalog instead of the Wix store. They are
 // merged into the lineup, and skipped when the Wix store already carries a
 // product with the same name — so adding the style in Wix retires the local
@@ -91,7 +110,8 @@ function localItemById(productId: string): Product | undefined {
 
 export const productsQueryOptions = queryOptions({
   queryKey: ["wix-products"],
-  queryFn: async () => groupVests(withLocalItems(await fetchWixProducts()).map(withSitePhotos)),
+  queryFn: async () =>
+    groupVests(withLocalItems(await fetchWixProducts()).map(withSitePhotos).map(markSoldOut)),
   staleTime: 60_000,
 });
 
@@ -107,7 +127,7 @@ export const productQueryOptions = (productId: string) =>
             (p) => p.name.trim().toLowerCase() === local.name.trim().toLowerCase(),
           ) ?? local
         : await fetchWixProduct(productId);
-      return found ? withSitePhotos(found) : found;
+      return found ? markSoldOut(withSitePhotos(found)) : found;
     },
     staleTime: 60_000,
   });

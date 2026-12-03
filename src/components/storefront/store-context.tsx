@@ -112,6 +112,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         toast(`${product.name} isn't available to order yet. Check back soon.`);
         return;
       }
+      // A style the site labels sold out can't be ordered, even though the
+      // store listing still carries its variants.
+      if (product.sizes.length > 0 && product.sizes.every((s) => s.soldOut)) {
+        toast(`${product.name} is sold out. Check back soon.`);
+        return;
+      }
       const resolvedSize =
         size ?? product.sizes.find((s) => !s.soldOut)?.label ?? product.sizes[0]?.label;
       const variantId = resolvedSize ? product.variantIdBySize?.[resolvedSize] : undefined;

@@ -51,3 +51,41 @@ test("We Dem Boyz (Dallas Legacy) jacket carries the Buy One Get One Free badge"
   const lineup = await productsQueryOptions.queryFn();
   expect(lineup.find(p => p.id === dallas.id)?.badge).toBe("Buy One Get One Free");
 });
+
+test("The site catalog marks the sweatshirts sold out", () => {
+  expect(products.filter(p => p.soldOut).map(p => p.name).sort()).toEqual([
+    "DMV Culture Collective Hoodie",
+    "Warrior Legacy Hoodie – Black",
+    "Warrior Legacy Hoodie – Burgundy",
+  ]);
+});
+
+test("Sweatshirts read Sold Out in the lineup even while the store has stock", async () => {
+  const sweatshirts = [
+    { id: "wl-black", name: "Warrior Legacy Hoodie – Black" },
+    { id: "wl-burgundy", name: "Warrior Legacy Hoodie – Burgundy" },
+    { id: "dmv", name: "DMV Culture Collective Hoodie" },
+  ].map(p => ({
+    ...p,
+    blurb: "",
+    price: 65,
+    image: "store-image",
+    hoverImage: "store-image",
+    sizes: [{ label: "M" }, { label: "L" }],
+    variantIdBySize: { M: "v-m", L: "v-l" },
+  }));
+  mock.module("./wix-products", () => ({
+    fetchWixProducts: async () => sweatshirts,
+    fetchWixProduct: async (id: string) => sweatshirts.find(p => p.id === id) ?? null,
+  }));
+  const { productsQueryOptions, productQueryOptions } = await import("./use-products");
+  const lineup = await productsQueryOptions.queryFn();
+  for (const p of sweatshirts) {
+    const card = lineup.find(x => x.id === p.id);
+    expect(card?.badge).toBe("Sold Out");
+    expect(card?.sizes.every(s => s.soldOut === true)).toBe(true);
+  }
+  const page = await productQueryOptions("wl-black").queryFn();
+  expect(page?.badge).toBe("Sold Out");
+  expect(page?.sizes.every(s => s.soldOut === true)).toBe(true);
+});

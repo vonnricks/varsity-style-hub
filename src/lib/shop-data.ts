@@ -220,6 +220,9 @@ export type Product = {
   siteSizes?: boolean;
   // When true, this site's own price is shown instead of the store's.
   sitePrice?: boolean;
+  // When true, the site labels this style sold out: the card carries a Sold Out
+  // badge and every size reads as unavailable, whatever the store's stock says.
+  soldOut?: boolean;
   // Items kept in this site's own catalog instead of the Wix store.
   local?: boolean;
   // Present on products loaded live from Wix Stores.
@@ -381,6 +384,7 @@ export const products: Product[] = [
     name: "Warrior Legacy Hoodie – Black",
     blurb: "",
     price: 65,
+    soldOut: true,
     image: item7HoverAsset,
     hoverImage: item7HoverAsset,
     sizes: [
@@ -400,6 +404,7 @@ export const products: Product[] = [
     name: "Warrior Legacy Hoodie – Burgundy",
     blurb: "",
     price: 65,
+    soldOut: true,
     image: item8FrontAsset,
     hoverImage: item8FrontAsset,
     sizes: [
@@ -420,6 +425,7 @@ export const products: Product[] = [
     blurb:
       "Represent your teams. Rep your city. Rep the DMV. This bold hoodie celebrates the passion, rivalries, and championship spirit of Washington, D.C., Maryland, and Virginia sports.",
     price: 65,
+    soldOut: true,
     image: dmvHoodieFront,
     hoverImage: dmvHoodieStudio,
     sizes: [
