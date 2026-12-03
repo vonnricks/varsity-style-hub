@@ -89,6 +89,11 @@ import ravenVestCollar from "@/assets/raven-vest-collar.jpg";
 import ravenVestModelFront from "@/assets/raven-vest-model-front.jpg";
 import ravenVestModelBack from "@/assets/raven-vest-model-back.jpg";
 import ravenVestModelPair from "@/assets/raven-vest-model-pair.jpg";
+import districtDnaFront from "@/assets/district-dna-front.jpg";
+import districtDnaModel from "@/assets/district-dna-model.jpg";
+import districtDnaDetail from "@/assets/district-dna-detail.jpg";
+import districtDnaAngleTop from "@/assets/district-dna-angle-top.jpg";
+import districtDnaAngle from "@/assets/district-dna-angle.jpg";
 
 export const heroImage = heroRivals;
 
@@ -454,6 +459,21 @@ export const products: Product[] = [
     sizes: [{ label: "M" }, { label: "L" }, { label: "XL" }, { label: "2XL" }, { label: "3XL" }, { label: "4XL" }],
     imageFit: "contain",
     images: [ravenVestAngled, ravenVestCollar, ravenVestModelFront, ravenVestModelBack, ravenVestModelPair],
+    local: true,
+  },
+  {
+    id: "item-11",
+    name: "District DNA Hoodie",
+    blurb: "What Washington DC represents to those who live and are from there.",
+    price: 65,
+    image: districtDnaFront,
+    hoverImage: districtDnaModel,
+    sizes: [{ label: "M" }, { label: "L" }, { label: "XL" }, { label: "2XL" }, { label: "3XL" }],
+    siteSizes: true,
+    sitePrice: true,
+    imageFit: "contain",
+    hoverImageFit: "contain",
+    images: [districtDnaDetail, districtDnaAngleTop, districtDnaAngle],
     local: true,
   },
 ];

@@ -16,5 +16,7 @@
 - Resolve local product-page IDs to matching Wix listings by name when available, so existing hero links and bookmarks become orderable without losing bundled photos.
 - Save free-jacket size notes through Wix Cart V2's cart.note field after adding the paid jacket, preserving existing buyer notes; hosted checkout does not visibly display this field.
 - Group vests in the shared lineup ordering helper, preserving relative order of other products so homepage and related-product carousels agree.
+- Apply explicit item placement after vest grouping through `orderLineup`, so new product placement is consistent for local and Wix listings on every carousel.
+- Normalize spelled-out Wix size labels when mapping products, retaining variant IDs and inventory so site size buttons resolve to the correct purchasable variants.
 - Mark a style sold out with the site catalog's `soldOut` flag (`src/lib/shop-data.ts`), applied by `markSoldOut` in `src/lib/use-products.ts`, so the lineup badge, the product page sizes and the add-to-bag guard all agree instead of the store's stock deciding the label.
 

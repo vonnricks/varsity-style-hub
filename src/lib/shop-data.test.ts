@@ -10,6 +10,16 @@ const { products } = await import("./shop-data");
 test("Raven City Puffer Vest costs $125", () => {
   expect(products.find(p => p.name === "Raven City Puffer Vest")?.price).toBe(125);
 });
+
+test("District DNA Hoodie costs $65", () => {
+  expect(products.find(p => p.name === "District DNA Hoodie")?.price).toBe(65);
+});
+
+test("District DNA Hoodie offers available sizes Medium through 3XL", () => {
+  expect(products.find(p => p.name === "District DNA Hoodie")?.sizes).toEqual([
+    { label: "M" }, { label: "L" }, { label: "XL" }, { label: "2XL" }, { label: "3XL" },
+  ]);
+});
 test("Raven City Puffer Vest offers all sizes M through 4XL", () => {
   expect(products.find(p => p.name === "Raven City Puffer Vest")?.sizes).toEqual([
     { label: "M" }, { label: "L" }, { label: "XL" }, { label: "2XL" }, { label: "3XL" }, { label: "4XL" },

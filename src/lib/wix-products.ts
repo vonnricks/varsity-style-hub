@@ -34,6 +34,10 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, "").trim();
 }
 
+// Some store listings spell out sizes; the site shows the short labels.
+const SIZE_LABELS: Record<string, string> = { small: "S", medium: "M", large: "L" };
+const shortSize = (label: string) => SIZE_LABELS[label.trim().toLowerCase()] ?? label;
+
 function mapWixProduct(p: WixProductV3): Product {
   const items = p.media?.itemsInfo?.items ?? (p.media?.main ? [p.media.main] : []);
   const images = items.map((i) => imageUrl(i.image)).filter(Boolean) as string[];
@@ -44,7 +48,8 @@ function mapWixProduct(p: WixProductV3): Product {
   const sizes: { label: string; soldOut?: boolean }[] = [];
   for (const v of variants) {
     const size = v.choices?.find((c) => c.optionChoiceNames?.optionName === "Size");
-    const label = size?.optionChoiceNames?.choiceName;
+    const name = size?.optionChoiceNames?.choiceName;
+    const label = name ? shortSize(name) : undefined;
     if (!label) continue;
     variantIdBySize[label] = v.id;
     sizes.push({ label, soldOut: v.inventoryStatus?.inStock === false });

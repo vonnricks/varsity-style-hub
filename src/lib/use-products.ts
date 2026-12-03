@@ -1,7 +1,7 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
 import { fetchWixProduct, fetchWixProducts } from "./wix-products";
 import { localProducts, products, type Product } from "./shop-data";
-import { groupVests } from "./lineup-order";
+import { orderLineup } from "./lineup-order";
 
 const localByName = new Map(
   localProducts.map((p) => [p.name.trim().toLowerCase(), p]),
@@ -87,6 +87,7 @@ function withSitePhotos(product: Product): Product {
     ...product,
     ...(badge ? { badge } : {}),
     ...(local ? { image: local.image, hoverImage: local.hoverImage } : {}),
+    ...(local?.id === "item-11" ? { blurb: local.blurb, imageFit: "contain" as const, hoverImageFit: "contain" as const } : {}),
     ...(local?.images ? { images: local.images } : {}),
     ...(vestBack ? { hoverImage: vestBack, hoverImageFit: "contain" as const } : {}),
     ...(price === undefined ? {} : { price }),
@@ -111,7 +112,7 @@ function localItemById(productId: string): Product | undefined {
 export const productsQueryOptions = queryOptions({
   queryKey: ["wix-products"],
   queryFn: async () =>
-    groupVests(withLocalItems(await fetchWixProducts()).map(withSitePhotos).map(markSoldOut)),
+    orderLineup(withLocalItems(await fetchWixProducts()).map(withSitePhotos).map(markSoldOut)),
   staleTime: 60_000,
 });
 

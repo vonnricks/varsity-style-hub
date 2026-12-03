@@ -17,3 +17,6 @@
 - [x] Add District Legacy free-jacket size notes: saved and shown in Wix cart; checkout opens at $225. Hosted checkout does not display the note; final order receipt not verified (no order placed). Preview only.
 - [x] Rearrange The Lineup so all vests are side by side; verified on the homepage. Preview only.
 - [x] Label the three sweatshirts "Sold Out" in The Lineup: badge, crossed-out sizes and add-to-bag blocked; verified on cards, product page and quick view. Preview only.
+- [x] Add District DNA Hoodie: five photos, $65, M–3XL, description and requested Lineup position in preview. Purchase waits on Wix marking sizes in stock.
+
+- [ ] Enable District DNA Hoodie purchases and verify checkout; blocked by all sizes marked out of stock in Wix.
