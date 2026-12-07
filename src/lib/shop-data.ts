@@ -90,7 +90,7 @@ import ravenVestModelFront from "@/assets/raven-vest-model-front.jpg";
 import ravenVestModelBack from "@/assets/raven-vest-model-back.jpg";
 import ravenVestModelPair from "@/assets/raven-vest-model-pair.jpg";
 import districtDnaFront from "@/assets/district-dna-front.jpg";
-import districtDnaModel from "@/assets/district-dna-model.jpg";
+import districtDnaModel from "@/assets/district-dna-model-wide.jpg";
 import districtDnaDetail from "@/assets/district-dna-detail.jpg";
 import districtDnaAngleTop from "@/assets/district-dna-angle-top.jpg";
 import districtDnaAngle from "@/assets/district-dna-angle.jpg";
@@ -473,7 +473,7 @@ export const products: Product[] = [
     sizes: [{ label: "M" }, { label: "L" }, { label: "XL" }, { label: "2XL" }, { label: "3XL" }],
     siteSizes: true,
     sitePrice: true,
-    imageFit: "contain",
+    imageFit: "cover",
     hoverImageFit: "contain",
     images: [districtDnaDetail, districtDnaAngleTop, districtDnaAngle],
     local: true,

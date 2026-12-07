@@ -87,7 +87,7 @@ function withSitePhotos(product: Product): Product {
     ...product,
     ...(badge ? { badge } : {}),
     ...(local ? { image: local.image, hoverImage: local.hoverImage } : {}),
-    ...(local?.id === "item-11" ? { blurb: local.blurb, imageFit: "contain" as const, hoverImageFit: "contain" as const } : {}),
+    ...(local?.id === "item-11" ? { blurb: local.blurb, imageFit: "cover" as const, hoverImageFit: "contain" as const } : {}),
     ...(local?.images ? { images: local.images } : {}),
     ...(vestBack ? { hoverImage: vestBack, hoverImageFit: "contain" as const } : {}),
     ...(price === undefined ? {} : { price }),
