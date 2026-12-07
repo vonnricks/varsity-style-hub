@@ -20,3 +20,4 @@
 - [x] Add District DNA Hoodie: five photos, $65, M–3XL, description and requested Lineup position in preview. Purchase waits on Wix marking sizes in stock.
 
 - [ ] Enable District DNA Hoodie purchases and verify checkout; blocked by all sizes marked out of stock in Wix.
+- [x] District DNA Hoodie front picture swapped to the man wearing the hoodie; verified on phone and desktop in preview.

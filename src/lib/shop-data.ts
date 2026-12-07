@@ -466,8 +466,10 @@ export const products: Product[] = [
     name: "District DNA Hoodie",
     blurb: "What Washington DC represents to those who live and are from there.",
     price: 65,
-    image: districtDnaFront,
-    hoverImage: districtDnaModel,
+    // The man wearing the hoodie is the front picture; the garment-only shot
+    // is what the card shows on hover.
+    image: districtDnaModel,
+    hoverImage: districtDnaFront,
     sizes: [{ label: "M" }, { label: "L" }, { label: "XL" }, { label: "2XL" }, { label: "3XL" }],
     siteSizes: true,
     sitePrice: true,

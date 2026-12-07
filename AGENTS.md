@@ -19,4 +19,5 @@
 - Apply explicit item placement after vest grouping through `orderLineup`, so new product placement is consistent for local and Wix listings on every carousel.
 - Normalize spelled-out Wix size labels when mapping products, retaining variant IDs and inventory so site size buttons resolve to the correct purchasable variants.
 - Mark a style sold out with the site catalog's `soldOut` flag (`src/lib/shop-data.ts`), applied by `markSoldOut` in `src/lib/use-products.ts`, so the lineup badge, the product page sizes and the add-to-bag guard all agree instead of the store's stock deciding the label.
+- Keep the Wix listing → site product mapping in `src/lib/wix-mapping.ts`, apart from the network calls in `src/lib/wix-products.ts`, so the mapping can be tested directly: bun's `mock.module` leaks across test files in one run, so a test that mocks the client breaks once another file has already loaded the real module.
 
